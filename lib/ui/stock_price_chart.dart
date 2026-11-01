@@ -75,10 +75,8 @@ class _StockPriceChartState() extends State<StockPriceChart> {
   }
 
   Widget _tickerSummaries(EChartVisibleRange visible) {
-    return Wrap(
-      spacing: ELayout.spaceMd,
-      runSpacing: ELayout.spaceXs,
-      children: [
+    return EChartLegend(
+      entries: [
         for (var index = 0; index < widget.histories.length; index++)
           _tickerSummary(
             widget.histories[index],
@@ -89,7 +87,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
     );
   }
 
-  Widget _tickerSummary(
+  EChartLegendEntry _tickerSummary(
     TickerPriceHistory history,
     Color color,
     EChartVisibleRange visible,
@@ -103,9 +101,23 @@ class _StockPriceChartState() extends State<StockPriceChart> {
         : _hoverDateFormat.format(lastCandle.date);
     final String percentCaption =
         history.signedPercentChangeSince(visible.start) ?? '—';
-    return Text(
-      '${history.ticker}  $lastPrice  $percentCaption  $lastDate',
-      style: EText.caption.copyWith(color: color),
+    return EChartLegendEntry(
+      swatch: Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(2),
+        ),
+      ),
+      label: history.ticker,
+      value: lastPrice,
+      caption: '$percentCaption · $lastDate',
+      labelStyle: EText.caption.copyWith(color: color),
+      valueStyle: EText.caption.copyWith(
+        color: color,
+        fontWeight: FontWeight.w600,
+      ),
     );
   }
 
