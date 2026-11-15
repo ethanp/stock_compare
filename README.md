@@ -70,7 +70,7 @@ Sibling path packages:
 ```bash
 cd ~/code/my-code/Active/Flutter/stock_compare
 cp .env.example .env
-# Set SERVER_HOST_LAN, SERVER_HOST_TAILSCALE, and POWERSYNC_JWT_SECRET
+# Set POWERSYNC_JWT_SECRET (hosts: ../ethan_sync/home_server.env)
 flutter pub get
 flutter run -d macos
 # or
@@ -81,8 +81,6 @@ flutter run -d iphone
 
 | Key | Required | Purpose |
 |-----|----------|---------|
-| `SERVER_HOST_LAN` | Yes | Home server LAN hostname or IP (`<lan-host-or-ip>`) |
-| `SERVER_HOST_TAILSCALE` | Optional | Tailscale hostname or IP for away-from-home sync |
 | `POWERSYNC_JWT_SECRET` | Yes | Raw HS256 secret matching `STOCK_COMPARE_POWERSYNC_JWT_KEY` on the server |
 
 ### Database migrations

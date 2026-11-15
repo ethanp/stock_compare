@@ -1,4 +1,5 @@
 import 'package:powersync/powersync.dart';
+import 'package:ethan_utils/ethan_utils.dart';
 import 'package:stock_compare/model/comparison_view.dart';
 import 'package:stock_compare/model/visible_range_preset.dart';
 import 'package:uuid/uuid.dart';
@@ -13,11 +14,7 @@ class ComparisonViewsDao(final PowerSyncDatabase _powerSync) {
           'WHERE is_deleted = 0 '
           'ORDER BY sort_order ASC, name COLLATE NOCASE ASC',
         )
-        .map(
-          (viewRows) => [
-            for (final viewRow in viewRows) ComparisonView.fromRow(viewRow),
-          ],
-        );
+        .map((viewRows) => viewRows.mapL(ComparisonView.fromRow));
   }
 
   Future<List<ComparisonView>> getAll() async {
@@ -26,7 +23,7 @@ class ComparisonViewsDao(final PowerSyncDatabase _powerSync) {
       'WHERE is_deleted = 0 '
       'ORDER BY sort_order ASC, name COLLATE NOCASE ASC',
     );
-    return [for (final viewRow in viewRows) ComparisonView.fromRow(viewRow)];
+    return viewRows.mapL(ComparisonView.fromRow);
   }
 
   Future<ComparisonView> create({

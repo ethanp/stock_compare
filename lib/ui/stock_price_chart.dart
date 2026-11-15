@@ -174,16 +174,15 @@ class _StockPriceChartState() extends State<StockPriceChart> {
   ) {
     return Wrap(
       spacing: ELayout.spaceXs,
-      children: [
-        for (final preset in VisibleRangePreset.values)
-          EFilterChip(
-            label: preset.chipLabel,
-            color: EColors.accentGlow,
-            compact: true,
-            selected: _presetMatches(preset, fullExtent, visible),
-            onActivated: () => _applyPreset(preset, fullExtent),
-          ),
-      ],
+      children: VisibleRangePreset.values.mapL(
+        (preset) => EFilterChip(
+          label: preset.chipLabel,
+          color: EColors.accentGlow,
+          compact: true,
+          selected: _presetMatches(preset, fullExtent, visible),
+          onActivated: () => _applyPreset(preset, fullExtent),
+        ),
+      ),
     );
   }
 
@@ -217,14 +216,13 @@ class _StockPriceChartState() extends State<StockPriceChart> {
           id: widget.histories[index].ticker,
           color: _TickerPalette.at(index),
           strokeWidth: 1.8,
-          points: [
-            for (final point in points)
-              EChartPoint(
-                date: point.date,
-                value: point.percentChange,
-                id: point.date,
-              ),
-          ],
+          points: points.mapL(
+            (point) => EChartPoint(
+              date: point.date,
+              value: point.percentChange,
+              id: point.date,
+            ),
+          ),
         ),
       );
     }

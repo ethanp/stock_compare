@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import 'package:ethan_utils/ethan_utils.dart';
+
 import 'dart:io';
 
 import 'package:ethan_sync/ethan_sync.dart';
@@ -64,23 +67,21 @@ class _HistoricalMarketFixture(
   static final DateTime _snapshotTime = DateTime.utc(2026, 10, 16, 20);
 
   static _HistoricalMarketFixture loadFromDisk() {
-    final String rawJson = File(
-      'test/readme_screenshot_candles.json',
-    ).readAsStringSync();
+    final String rawJson = File('test/readme_screenshot_candles.json')
+        .readAsStringSync();
     final Map<String, dynamic> decoded =
         jsonDecode(rawJson) as Map<String, dynamic>;
     final candlesByTicker = <String, List<YahooFinanceCandleData>>{};
     for (final entry in decoded.entries) {
       final candleRows = (entry.value as List<dynamic>)
           .cast<Map<String, dynamic>>();
-      candlesByTicker[entry.key] = [
-        for (final candleRow in candleRows)
-          YahooFinanceCandleData(
-            date: DateTime.parse(candleRow['d'] as String),
-            adjClose: (candleRow['c'] as num).toDouble(),
-            close: (candleRow['c'] as num).toDouble(),
-          ),
-      ];
+      candlesByTicker[entry.key] = candleRows.mapL(
+        (candleRow) => YahooFinanceCandleData(
+          date: DateTime.parse(candleRow['d'] as String),
+          adjClose: (candleRow['c'] as num).toDouble(),
+          close: (candleRow['c'] as num).toDouble(),
+        ),
+      );
     }
     return _HistoricalMarketFixture(candlesByTicker);
   }
@@ -190,7 +191,6 @@ class const _FixtureCandleStore(
   final Map<String, List<YahooFinanceCandleData>> _candlesByTicker,
   final DateTime _fetchedAt,
 ) implements TickerCandleStore {
-
   @override
   Future<DateTime?> lastFetchedAt(String ticker) async => _fetchedAt;
 

@@ -1,4 +1,5 @@
 import 'package:stock_compare/services/ticker_candle_cache.dart';
+import 'package:ethan_utils/ethan_utils.dart';
 import 'package:yahoo_finance_data_reader/yahoo_finance_data_reader.dart';
 
 import 'ticker_price_history.dart';
@@ -44,10 +45,7 @@ class TickerPriceLoader({
     return tickers;
   }
 
-  Future<TickerPriceHistory> load(
-    String ticker, {
-    DateTime? startDate,
-  }) async {
+  Future<TickerPriceHistory> load(String ticker, {DateTime? startDate}) async {
     final outcome = await loadOutcome(ticker, startDate: startDate);
     if (outcome.history != null) return outcome.history!;
     throw outcome.error ?? StateError('Failed to load $ticker');
@@ -57,9 +55,9 @@ class TickerPriceLoader({
     List<String> tickers, {
     DateTime? startDate,
   }) {
-    return Future.wait([
-      for (final ticker in tickers) loadOutcome(ticker, startDate: startDate),
-    ]);
+    return Future.wait(
+      tickers.mapL((ticker) => loadOutcome(ticker, startDate: startDate)),
+    );
   }
 
   Future<TickerLoadOutcome> loadOutcome(

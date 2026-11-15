@@ -16,9 +16,7 @@ class const ComparisonView({
     return ComparisonView(
       id: row['id'] as String,
       name: row['name'] as String,
-      tickers: TickerPriceLoader.tickersFromField(
-        (row['tickers'] as String?) ?? '',
-      ),
+      tickers: TickerPriceLoader.tickersFromField(row['tickers'] as String),
       rangePreset: VisibleRangePreset.fromSavedName(
         row['range_preset'] as String?,
       ),
@@ -26,12 +24,8 @@ class const ComparisonView({
           ? null
           : DateTime.tryParse(startDateRaw),
       sortOrder: (row['sort_order'] as int?) ?? 0,
-      createdAt:
-          DateTime.tryParse((row['created_at'] as String?) ?? '') ??
-          DateTime.fromMillisecondsSinceEpoch(0),
-      updatedAt:
-          DateTime.tryParse((row['updated_at'] as String?) ?? '') ??
-          DateTime.fromMillisecondsSinceEpoch(0),
+      createdAt: DateTime.parse(row['created_at'] as String),
+      updatedAt: DateTime.parse(row['updated_at'] as String),
     );
   }
 
