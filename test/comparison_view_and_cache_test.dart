@@ -51,7 +51,10 @@ class _FakeCandleStore() implements TickerCandleStore {
   }
 }
 
-class _FakeYahooFinanceService({final bool shouldThrow = false})
+class _FakeYahooFinanceService({
+  final bool shouldThrow = false,
+  final bool knowsSymbol = true,
+})
     implements YahooFinanceService {
   int downloadCalls = 0;
 
@@ -64,6 +67,7 @@ class _FakeYahooFinanceService({final bool shouldThrow = false})
   }) async {
     downloadCalls++;
     if (shouldThrow) throw StateError('network offline');
+    if (!knowsSymbol) return [];
     return [
       YahooFinanceCandleData(date: DateTime(2024, 1, 1), adjClose: 100),
       YahooFinanceCandleData(date: DateTime(2025, 1, 1), adjClose: 150),
@@ -190,5 +194,17 @@ void main() {
     expect(outcome.fellBackToCache, isTrue);
     expect(outcome.history!.candles.single.adjClose, 95);
     expect(yahoo.downloadCalls, 1);
+  });
+
+  test('TickerPriceLoader fails an unknown symbol that downloads no prices', () async {
+    final loader = TickerPriceLoader(
+      yahoo: _FakeYahooFinanceService(knowsSymbol: false),
+      candleStore: _FakeCandleStore(),
+      now: () => DateTime(2026, 10, 18, 14, 30),
+    );
+    final outcome = await loader.loadOutcome('intel');
+
+    expect(outcome.succeeded, isFalse);
+    expect(outcome.ticker, 'INTEL');
   });
 }

@@ -94,10 +94,8 @@ class TickerPriceLoader({
     try {
       // Download full history into SQLite so any later start-date query can
       // read from the cache without re-fetching.
-      final List<YahooFinanceCandleData> candles = await _yahoo.getTickerData(
+      final List<YahooFinanceCandleData> candles = await _downloadCandles(
         ticker,
-        adjust: true,
-        useCache: false,
       );
       await store.saveCandles(
         ticker: ticker,
@@ -129,11 +127,9 @@ class TickerPriceLoader({
     DateTime? startDate,
   }) async {
     try {
-      final List<YahooFinanceCandleData> candles = await _yahoo.getTickerData(
+      final List<YahooFinanceCandleData> candles = await _downloadCandles(
         ticker,
         startDate: startDate,
-        adjust: true,
-        useCache: false,
       );
       return TickerLoadOutcome.ok(
         TickerPriceHistory(ticker: ticker, candles: candles),
@@ -141,5 +137,20 @@ class TickerPriceLoader({
     } catch (error) {
       return TickerLoadOutcome.failed(ticker: ticker, error: error);
     }
+  }
+
+  /// Yahoo answers an unknown symbol with no candles rather than an error.
+  Future<List<YahooFinanceCandleData>> _downloadCandles(
+    String ticker, {
+    DateTime? startDate,
+  }) async {
+    final List<YahooFinanceCandleData> candles = await _yahoo.getTickerData(
+      ticker,
+      startDate: startDate,
+      adjust: true,
+      useCache: false,
+    );
+    if (candles.isEmpty) throw StateError('No prices for $ticker');
+    return candles;
   }
 }

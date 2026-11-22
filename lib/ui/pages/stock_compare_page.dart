@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:stock_compare/model/comparison_view.dart';
+import 'package:stock_compare/model/ticker_match.dart';
 import 'package:stock_compare/model/ticker_price_history.dart';
 import 'package:stock_compare/model/ticker_price_loader.dart';
 import 'package:stock_compare/providers/stock_compare_providers.dart';
+import 'package:stock_compare/services/yahoo_ticker_search.dart';
 import 'package:stock_compare/ui/stock_price_chart.dart';
 
 const _logger = ELogger('StockCompare');
@@ -39,6 +41,7 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
   late DateTime? startDate = widget.initialView?.startDate;
   List<TickerPriceHistory> priceHistories = [];
   bool pricesAreLoading = false;
+  Map<String, List<TickerMatch>> tickerMatchesByFailedTicker = {};
 
   @override
   void initState() {
@@ -107,6 +110,7 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
             hintText: 'GOOG, AAPL',
             onSubmitted: (_) => loadPrices(),
           ),
+          ..._tickerSuggestions(),
           const SizedBox(height: ELayout.spaceSm),
           Row(
             children: [
@@ -142,6 +146,30 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
         ],
       ),
     );
+  }
+
+  List<Widget> _tickerSuggestions() {
+    return [
+      for (final MapEntry(key: failedTicker, value: matches)
+          in tickerMatchesByFailedTicker.entries) ...[
+        const SizedBox(height: ELayout.spaceSm),
+        Text('No ticker $failedTicker. Did you mean:', style: EText.caption),
+        const SizedBox(height: ELayout.spaceXs),
+        Wrap(
+          spacing: ELayout.spaceXs,
+          runSpacing: ELayout.spaceXs,
+          children: matches.mapL(
+            (match) => EFilterChip(
+              label: match.chipLabel,
+              color: EColors.accentGlow,
+              compact: true,
+              selected: false,
+              onActivated: () => _replaceFailedTicker(failedTicker, match),
+            ),
+          ),
+        ),
+      ],
+    ];
   }
 
   Widget _startDateRow() {
@@ -196,8 +224,14 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
       if (mounted) context.textSnackBar('Enter at least one ticker');
       return;
     }
-    setState(() => pricesAreLoading = true);
+    setState(() {
+      pricesAreLoading = true;
+      tickerMatchesByFailedTicker = {};
+    });
     try {
+      final YahooTickerSearch tickerSearch = ref.read(
+        yahooTickerSearchProvider,
+      );
       final TickerPriceLoader loader = await _resolveLoader();
       final List<TickerLoadOutcome> outcomes = await loader.loadAll(
         tickers,
@@ -205,6 +239,10 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
       );
       if (!mounted) return;
       _applyLoadOutcomes(outcomes);
+      await _suggestMatchesForFailedTickers(
+        outcomes.whereL((outcome) => !outcome.succeeded),
+        tickerSearch,
+      );
     } finally {
       if (mounted) setState(() => pricesAreLoading = false);
     }
@@ -214,12 +252,9 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
     final loaded = <TickerPriceHistory>[];
     final cachedTickers = <String>[];
     for (final outcome in outcomes) {
-      if (outcome.history != null) {
-        loaded.add(outcome.history!);
-        if (outcome.fellBackToCache) cachedTickers.add(outcome.ticker);
-        continue;
-      }
-      context.textSnackBar('Failed to load ${outcome.ticker}: ${outcome.error}');
+      if (outcome.history == null) continue;
+      loaded.add(outcome.history!);
+      if (outcome.fellBackToCache) cachedTickers.add(outcome.ticker);
     }
     if (cachedTickers.isNotEmpty) {
       context.textSnackBar(
@@ -227,6 +262,42 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
       );
     }
     setState(() => priceHistories = loaded);
+  }
+
+  Future<void> _suggestMatchesForFailedTickers(
+    List<TickerLoadOutcome> failedOutcomes,
+    YahooTickerSearch tickerSearch,
+  ) async {
+    final matchesByFailedTicker = <String, List<TickerMatch>>{};
+    for (final outcome in failedOutcomes) {
+      try {
+        final List<TickerMatch> matches = await tickerSearch.matchesFor(
+          outcome.ticker,
+        );
+        if (matches.isNotEmpty) {
+          matchesByFailedTicker[outcome.ticker] = matches;
+          continue;
+        }
+      } catch (error) {
+        _logger.log('Ticker search for ${outcome.ticker} failed: $error');
+      }
+      if (!mounted) return;
+      context.textSnackBar('Failed to load ${outcome.ticker}: ${outcome.error}');
+    }
+    if (!mounted) return;
+    setState(() => tickerMatchesByFailedTicker = matchesByFailedTicker);
+  }
+
+  void _replaceFailedTicker(String failedTicker, TickerMatch match) {
+    final List<String> tickers = TickerPriceLoader.tickersFromField(
+      tickerField.text,
+    );
+    setState(() {
+      tickerField.text = tickers
+          .mapL((ticker) => ticker == failedTicker ? match.symbol : ticker)
+          .join(', ');
+    });
+    loadPrices();
   }
 
   void _selectTickerPreset(String preset) {
