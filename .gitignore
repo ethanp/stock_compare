@@ -50,3 +50,7 @@ app.*.map.json
 
 # Real-data snapshot from export_real_data_snapshot.sh (private rows)
 .real_data/
+
+# Local phone_deploy / deploy.rb fingerprints
+.deploy_hash
+.deploy_*_hash
