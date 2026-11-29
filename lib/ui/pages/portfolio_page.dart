@@ -50,7 +50,7 @@ class const PortfolioPage({final bool showSyncStatus = true})
     return ListView.separated(
       padding: const EdgeInsets.all(ELayout.spaceLg),
       itemCount: views.length,
-      separatorBuilder: (_, _) => const SizedBox(height: ELayout.spaceSm),
+      separatorBuilder: (_, _) => ELayout.vSpace.sm,
       itemBuilder: (context, index) =>
           _comparisonRow(context, ref, views[index]),
     );
@@ -93,7 +93,7 @@ class const PortfolioPage({final bool showSyncStatus = true})
               borderRadius: BorderRadius.circular(2),
             ),
           ),
-          const SizedBox(width: ELayout.spaceSm),
+          ELayout.hSpace.sm,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,7 +127,7 @@ class const PortfolioPage({final bool showSyncStatus = true})
             label: view.rangePreset.chipLabel,
             tone: EStatusTone.accent,
           ),
-          const SizedBox(width: ELayout.spaceXs),
+          ELayout.hSpace.xs,
           IconButton(
             tooltip: 'Delete ${view.name}',
             visualDensity: VisualDensity.compact,

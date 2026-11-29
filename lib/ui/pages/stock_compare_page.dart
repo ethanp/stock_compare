@@ -70,7 +70,7 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _controlsCard(),
-              const SizedBox(height: ELayout.spaceMd),
+              ELayout.vSpace.md,
               Expanded(child: _chartArea()),
             ],
           ),
@@ -102,20 +102,20 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _tickerPresetChips(),
-          const SizedBox(height: ELayout.spaceSm),
+          ELayout.vSpace.sm,
           _startDateRow(),
-          const SizedBox(height: ELayout.spaceSm),
+          ELayout.vSpace.sm,
           ETextField(
             controller: tickerField,
             hintText: 'GOOG, AAPL',
             onSubmitted: (_) => loadPrices(),
           ),
           ..._tickerSuggestions(),
-          const SizedBox(height: ELayout.spaceSm),
+          ELayout.vSpace.sm,
           Row(
             children: [
               FilledButton(onPressed: loadPrices, child: const Text('Load')),
-              const SizedBox(width: ELayout.spaceSm),
+              ELayout.hSpace.sm,
               OutlinedButton.icon(
                 onPressed: _promptSaveComparison,
                 icon: const Icon(Icons.bookmark_border, size: 16),
@@ -141,7 +141,7 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
               selected: tickerField.text == preset,
               onActivated: () => _selectTickerPreset(preset),
             ),
-            const SizedBox(width: ELayout.spaceXs),
+            ELayout.hSpace.xs,
           ],
         ],
       ),
@@ -152,9 +152,9 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
     return [
       for (final MapEntry(key: failedTicker, value: matches)
           in tickerMatchesByFailedTicker.entries) ...[
-        const SizedBox(height: ELayout.spaceSm),
+        ELayout.vSpace.sm,
         Text('No ticker $failedTicker. Did you mean:', style: EText.caption),
-        const SizedBox(height: ELayout.spaceXs),
+        ELayout.vSpace.xs,
         Wrap(
           spacing: ELayout.spaceXs,
           runSpacing: ELayout.spaceXs,

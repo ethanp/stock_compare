@@ -51,11 +51,11 @@ class _StockPriceChartState() extends State<StockPriceChart> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _tickerSummaries(visible),
-        const SizedBox(height: ELayout.spaceSm),
+        ELayout.vSpace.sm,
         Expanded(child: _mainChart(visible)),
-        const SizedBox(height: ELayout.spaceSm),
+        ELayout.vSpace.sm,
         _rangePresetChips(fullExtent, visible),
-        const SizedBox(height: ELayout.spaceXs),
+        ELayout.vSpace.xs,
         _scrubber(fullExtent, visible),
       ],
     );
