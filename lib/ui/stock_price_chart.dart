@@ -9,19 +9,6 @@ import '../model/visible_range_preset.dart';
 
 export '../model/visible_range_preset.dart';
 
-abstract final class _TickerPalette() {
-  static const colors = [
-    EColors.accentGlow,
-    EColors.success,
-    EColors.warning,
-    EColors.pending,
-    EColors.danger,
-    EColors.mono,
-  ];
-
-  static Color at(int index) => colors[index % colors.length];
-}
-
 class const StockPriceChart({
   required final List<TickerPriceHistory> histories,
   final VisibleRangePreset initialPreset = VisibleRangePreset.oneYear,
@@ -80,7 +67,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
         for (var index = 0; index < widget.histories.length; index++)
           _tickerSummary(
             widget.histories[index],
-            _TickerPalette.at(index),
+            EChartSeriesColors.at(index),
             visible,
           ),
       ],
@@ -214,7 +201,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
       series.add(
         EChartSeries.line(
           id: widget.histories[index].ticker,
-          color: _TickerPalette.at(index),
+          color: EChartSeriesColors.at(index),
           strokeWidth: 1.8,
           points: points.mapL(
             (point) => EChartPoint(
@@ -245,7 +232,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
     return [
       for (var index = 0; index < widget.histories.length; index++)
         EChartAllTimeRangeLine(
-          color: _TickerPalette.at(index),
+          color: EChartSeriesColors.at(index),
           samples: _ratioSamples(widget.histories[index], from: firstSharedDay),
         ),
     ];
