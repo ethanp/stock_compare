@@ -16,9 +16,11 @@ class const TickerPriceHistory({
   required final String ticker,
   required final List<YahooFinanceCandleData> candles,
 }) {
-  YahooFinanceCandleData? get firstCandle => candles.isEmpty ? null : candles.first;
+  YahooFinanceCandleData? get firstCandle =>
+      candles.isEmpty ? null : candles.first;
 
-  YahooFinanceCandleData? get lastCandle => candles.isEmpty ? null : candles.last;
+  YahooFinanceCandleData? get lastCandle =>
+      candles.isEmpty ? null : candles.last;
 
   YahooFinanceCandleData? candleOn(DateTime date) {
     final DateTime day = date.startOfDay;

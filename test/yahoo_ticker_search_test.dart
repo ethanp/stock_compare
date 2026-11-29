@@ -30,9 +30,8 @@ void main() {
       );
     });
 
-    final matches = await YahooTickerSearch(
-      httpClient: httpClient,
-    ).matchesFor('intel');
+    final matches = await YahooTickerSearch(httpClient: httpClient)
+        .matchesFor('intel');
 
     expect(matches.map((match) => match.symbol), ['INTC', 'AIQ']);
     expect(matches.first.chipLabel, 'INTC · Intel Corporation');

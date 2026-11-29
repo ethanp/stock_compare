@@ -282,7 +282,9 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
         _logger.log('Ticker search for ${outcome.ticker} failed: $error');
       }
       if (!mounted) return;
-      context.textSnackBar('Failed to load ${outcome.ticker}: ${outcome.error}');
+      context.textSnackBar(
+        'Failed to load ${outcome.ticker}: ${outcome.error}',
+      );
     }
     if (!mounted) return;
     setState(() => tickerMatchesByFailedTicker = matchesByFailedTicker);

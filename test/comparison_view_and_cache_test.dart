@@ -54,8 +54,7 @@ class _FakeCandleStore() implements TickerCandleStore {
 class _FakeYahooFinanceService({
   final bool shouldThrow = false,
   final bool knowsSymbol = true,
-})
-    implements YahooFinanceService {
+}) implements YahooFinanceService {
   int downloadCalls = 0;
 
   @override
@@ -120,91 +119,103 @@ void main() {
     expect(view.summaryCaption, 'MSFT · 1Y');
   });
 
-  test('TickerPriceLoader serves from SQLite cache when fetched today', () async {
-    final store = _FakeCandleStore();
-    final yahoo = _FakeYahooFinanceService();
-    final today = DateTime(2026, 10, 18, 14, 30);
-    await store.saveCandles(
-      ticker: 'GOOG',
-      candles: [
-        YahooFinanceCandleData(date: DateTime(2024, 1, 1), adjClose: 110),
-      ],
-      fetchedAt: DateTime(2026, 10, 18, 9, 0),
-    );
+  test(
+    'TickerPriceLoader serves from SQLite cache when fetched today',
+    () async {
+      final store = _FakeCandleStore();
+      final yahoo = _FakeYahooFinanceService();
+      final today = DateTime(2026, 10, 18, 14, 30);
+      await store.saveCandles(
+        ticker: 'GOOG',
+        candles: [
+          YahooFinanceCandleData(date: DateTime(2024, 1, 1), adjClose: 110),
+        ],
+        fetchedAt: DateTime(2026, 10, 18, 9, 0),
+      );
 
-    final loader = TickerPriceLoader(
-      yahoo: yahoo,
-      candleStore: store,
-      now: () => today,
-    );
-    final outcome = await loader.loadOutcome('goog');
+      final loader = TickerPriceLoader(
+        yahoo: yahoo,
+        candleStore: store,
+        now: () => today,
+      );
+      final outcome = await loader.loadOutcome('goog');
 
-    expect(outcome.succeeded, isTrue);
-    expect(outcome.fellBackToCache, isFalse);
-    expect(outcome.history!.candles.single.adjClose, 110);
-    expect(yahoo.downloadCalls, 0);
-  });
+      expect(outcome.succeeded, isTrue);
+      expect(outcome.fellBackToCache, isFalse);
+      expect(outcome.history!.candles.single.adjClose, 110);
+      expect(yahoo.downloadCalls, 0);
+    },
+  );
 
-  test('TickerPriceLoader downloads and caches when cache is from yesterday', () async {
-    final store = _FakeCandleStore();
-    final yahoo = _FakeYahooFinanceService();
-    final today = DateTime(2026, 10, 18, 14, 30);
-    await store.saveCandles(
-      ticker: 'GOOG',
-      candles: [
-        YahooFinanceCandleData(date: DateTime(2024, 1, 1), adjClose: 90),
-      ],
-      fetchedAt: DateTime(2026, 10, 17, 23, 0),
-    );
+  test(
+    'TickerPriceLoader downloads and caches when cache is from yesterday',
+    () async {
+      final store = _FakeCandleStore();
+      final yahoo = _FakeYahooFinanceService();
+      final today = DateTime(2026, 10, 18, 14, 30);
+      await store.saveCandles(
+        ticker: 'GOOG',
+        candles: [
+          YahooFinanceCandleData(date: DateTime(2024, 1, 1), adjClose: 90),
+        ],
+        fetchedAt: DateTime(2026, 10, 17, 23, 0),
+      );
 
-    final loader = TickerPriceLoader(
-      yahoo: yahoo,
-      candleStore: store,
-      now: () => today,
-    );
-    final outcome = await loader.loadOutcome('GOOG');
+      final loader = TickerPriceLoader(
+        yahoo: yahoo,
+        candleStore: store,
+        now: () => today,
+      );
+      final outcome = await loader.loadOutcome('GOOG');
 
-    expect(outcome.succeeded, isTrue);
-    expect(outcome.fellBackToCache, isFalse);
-    expect(outcome.history!.candles, hasLength(2));
-    expect(yahoo.downloadCalls, 1);
-    expect(await store.lastFetchedAt('GOOG'), today);
-  });
+      expect(outcome.succeeded, isTrue);
+      expect(outcome.fellBackToCache, isFalse);
+      expect(outcome.history!.candles, hasLength(2));
+      expect(yahoo.downloadCalls, 1);
+      expect(await store.lastFetchedAt('GOOG'), today);
+    },
+  );
 
-  test('TickerPriceLoader falls back to stale cache when download fails', () async {
-    final store = _FakeCandleStore();
-    final yahoo = _FakeYahooFinanceService(shouldThrow: true);
-    final today = DateTime(2026, 10, 18, 14, 30);
-    await store.saveCandles(
-      ticker: 'GOOG',
-      candles: [
-        YahooFinanceCandleData(date: DateTime(2024, 1, 1), adjClose: 95),
-      ],
-      fetchedAt: DateTime(2026, 10, 15, 10, 0),
-    );
+  test(
+    'TickerPriceLoader falls back to stale cache when download fails',
+    () async {
+      final store = _FakeCandleStore();
+      final yahoo = _FakeYahooFinanceService(shouldThrow: true);
+      final today = DateTime(2026, 10, 18, 14, 30);
+      await store.saveCandles(
+        ticker: 'GOOG',
+        candles: [
+          YahooFinanceCandleData(date: DateTime(2024, 1, 1), adjClose: 95),
+        ],
+        fetchedAt: DateTime(2026, 10, 15, 10, 0),
+      );
 
-    final loader = TickerPriceLoader(
-      yahoo: yahoo,
-      candleStore: store,
-      now: () => today,
-    );
-    final outcome = await loader.loadOutcome('GOOG');
+      final loader = TickerPriceLoader(
+        yahoo: yahoo,
+        candleStore: store,
+        now: () => today,
+      );
+      final outcome = await loader.loadOutcome('GOOG');
 
-    expect(outcome.succeeded, isTrue);
-    expect(outcome.fellBackToCache, isTrue);
-    expect(outcome.history!.candles.single.adjClose, 95);
-    expect(yahoo.downloadCalls, 1);
-  });
+      expect(outcome.succeeded, isTrue);
+      expect(outcome.fellBackToCache, isTrue);
+      expect(outcome.history!.candles.single.adjClose, 95);
+      expect(yahoo.downloadCalls, 1);
+    },
+  );
 
-  test('TickerPriceLoader fails an unknown symbol that downloads no prices', () async {
-    final loader = TickerPriceLoader(
-      yahoo: _FakeYahooFinanceService(knowsSymbol: false),
-      candleStore: _FakeCandleStore(),
-      now: () => DateTime(2026, 10, 18, 14, 30),
-    );
-    final outcome = await loader.loadOutcome('intel');
+  test(
+    'TickerPriceLoader fails an unknown symbol that downloads no prices',
+    () async {
+      final loader = TickerPriceLoader(
+        yahoo: _FakeYahooFinanceService(knowsSymbol: false),
+        candleStore: _FakeCandleStore(),
+        now: () => DateTime(2026, 10, 18, 14, 30),
+      );
+      final outcome = await loader.loadOutcome('intel');
 
-    expect(outcome.succeeded, isFalse);
-    expect(outcome.ticker, 'INTEL');
-  });
+      expect(outcome.succeeded, isFalse);
+      expect(outcome.ticker, 'INTEL');
+    },
+  );
 }

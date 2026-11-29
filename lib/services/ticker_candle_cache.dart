@@ -4,10 +4,7 @@ import 'package:stock_compare/model/ticker_price_history.dart';
 import 'package:yahoo_finance_data_reader/yahoo_finance_data_reader.dart';
 
 abstract interface class TickerCandleStore() {
-  Future<TickerPriceHistory?> readHistory(
-    String ticker, {
-    DateTime? startDate,
-  });
+  Future<TickerPriceHistory?> readHistory(String ticker, {DateTime? startDate});
 
   Future<DateTime?> lastFetchedAt(String ticker);
 

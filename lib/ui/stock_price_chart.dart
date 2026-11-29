@@ -138,7 +138,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: EColors.backgroundLift.withValues(alpha: 0.92),
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: ELayout.borderRadiusSm,
             border: Border.all(color: EColors.border),
           ),
           child: Padding(

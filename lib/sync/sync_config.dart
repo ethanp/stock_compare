@@ -10,9 +10,7 @@ import 'package:stock_compare/sync/powersync_schema.dart';
 
 const _log = ELogger('StockCompareSync');
 
-const _fkDependencies = <String, Set<String>>{
-  'comparison_views': {},
-};
+const _fkDependencies = <String, Set<String>>{'comparison_views': {}};
 
 Future<String> _resolveApplicationSupportDbPath(
   SharedPreferences preferences,

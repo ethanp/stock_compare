@@ -54,3 +54,9 @@ app.*.map.json
 # Local phone_deploy / deploy.rb fingerprints
 .deploy_hash
 .deploy_*_hash
+# Golden / screenshot test failure diffs
+test/failures/
+# Test coverage output
+/coverage/
+# Cursor agent / editor state
+.cursor/
