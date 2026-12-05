@@ -1,22 +1,22 @@
-# PowerSync Open Edition Configuration for stock_compare
+# PowerSync Open Edition Configuration for stocks
 
 replication:
   connections:
     - type: postgresql
       hostname: postgres
       port: 5432
-      database: stock_compare
-      username: stock_compare
+      database: stocks
+      username: stocks
       password: !env PS_PG_PASSWORD
       sslmode: disable
-      id: stock_compare
+      id: stocks
 
 storage:
   type: postgresql
   hostname: postgres
   port: 5432
-  database: stock_compare
-  username: stock_compare
+  database: stocks
+  username: stocks
   password: !env PS_PG_PASSWORD
   sslmode: disable
 
@@ -24,7 +24,7 @@ client_auth:
   jwks:
     keys:
       - kty: oct
-        kid: stock-compare-dev-key
+        kid: stocks-dev-key
         k: !env PS_JWT_KEY
         alg: HS256
   audience:

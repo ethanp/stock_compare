@@ -1,5 +1,5 @@
-import 'package:stock_compare/model/ticker_price_loader.dart';
-import 'package:stock_compare/model/visible_range_preset.dart';
+import 'package:stocks/model/ticker_price_loader.dart';
+import 'package:stocks/model/visible_range_preset.dart';
 
 class const ComparisonView({
   required final String id,

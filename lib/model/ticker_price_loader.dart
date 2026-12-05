@@ -1,4 +1,4 @@
-import 'package:stock_compare/services/ticker_candle_cache.dart';
+import 'package:stocks/services/ticker_candle_cache.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:yahoo_finance_data_reader/yahoo_finance_data_reader.dart';
 

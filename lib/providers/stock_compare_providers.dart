@@ -1,10 +1,10 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:stock_compare/model/comparison_view.dart';
-import 'package:stock_compare/model/ticker_price_loader.dart';
-import 'package:stock_compare/services/comparison_views_dao.dart';
-import 'package:stock_compare/services/ticker_candle_cache.dart';
-import 'package:stock_compare/services/yahoo_ticker_search.dart';
+import 'package:stocks/model/comparison_view.dart';
+import 'package:stocks/model/ticker_price_loader.dart';
+import 'package:stocks/services/comparison_views_dao.dart';
+import 'package:stocks/services/ticker_candle_cache.dart';
+import 'package:stocks/services/yahoo_ticker_search.dart';
 
 final comparisonViewsDaoProvider = FutureProvider<ComparisonViewsDao>((
   ref,

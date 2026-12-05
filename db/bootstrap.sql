@@ -1,10 +1,10 @@
--- stock_compare role bootstrap
+-- stocks role bootstrap
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'stock_compare') THEN
-    CREATE ROLE stock_compare LOGIN;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'stocks') THEN
+    CREATE ROLE stocks LOGIN;
   END IF;
 END
 $$;
 
-ALTER ROLE stock_compare WITH REPLICATION;
+ALTER ROLE stocks WITH REPLICATION;

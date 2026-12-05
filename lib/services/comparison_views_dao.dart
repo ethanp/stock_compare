@@ -1,7 +1,7 @@
 import 'package:powersync/powersync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:stock_compare/model/comparison_view.dart';
-import 'package:stock_compare/model/visible_range_preset.dart';
+import 'package:stocks/model/comparison_view.dart';
+import 'package:stocks/model/visible_range_preset.dart';
 import 'package:uuid/uuid.dart';
 
 class ComparisonViewsDao(final PowerSyncDatabase _powerSync) {

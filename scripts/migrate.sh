@@ -1,7 +1,7 @@
 #!/bin/bash
-# Apply a stock_compare migration via the shared infra migrate script.
+# Apply a stocks migration via the shared infra migrate script.
 #
-# Usage (from Flutter/stock_compare):
+# Usage (from Flutter/stocks):
 #   ./scripts/migrate.sh migrations/001_initial.sql
 #   ./scripts/migrate.sh --full migrations/001_initial.sql
 
@@ -38,4 +38,4 @@ if [ ! -f "$MIGRATION_FILE" ]; then
   exit 1
 fi
 
-exec "$INFRA_ROOT/migrate.sh" "${MODE_ARGS[@]}" --app stock_compare "$MIGRATION_FILE"
+exec "$INFRA_ROOT/migrate.sh" "${MODE_ARGS[@]}" --app stocks "$MIGRATION_FILE"

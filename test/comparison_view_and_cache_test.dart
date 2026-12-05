@@ -1,10 +1,10 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stock_compare/model/comparison_view.dart';
-import 'package:stock_compare/model/ticker_price_history.dart';
-import 'package:stock_compare/model/ticker_price_loader.dart';
-import 'package:stock_compare/model/visible_range_preset.dart';
-import 'package:stock_compare/services/ticker_candle_cache.dart';
+import 'package:stocks/model/comparison_view.dart';
+import 'package:stocks/model/ticker_price_history.dart';
+import 'package:stocks/model/ticker_price_loader.dart';
+import 'package:stocks/model/visible_range_preset.dart';
+import 'package:stocks/services/ticker_candle_cache.dart';
 import 'package:yahoo_finance_data_reader/yahoo_finance_data_reader.dart';
 
 class _FakeCandleStore() implements TickerCandleStore {

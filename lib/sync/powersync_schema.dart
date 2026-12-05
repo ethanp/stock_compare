@@ -1,6 +1,6 @@
 import 'package:powersync/powersync.dart';
 
-const Schema stockCompareSchema = Schema([
+const Schema stocksSchema = Schema([
   Table('comparison_views', [
     Column.text('name'),
     Column.text('tickers'),

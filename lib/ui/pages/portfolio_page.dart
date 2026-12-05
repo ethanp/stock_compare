@@ -2,9 +2,9 @@ import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:stock_compare/model/comparison_view.dart';
-import 'package:stock_compare/providers/stock_compare_providers.dart';
-import 'package:stock_compare/ui/pages/stock_compare_page.dart';
+import 'package:stocks/model/comparison_view.dart';
+import 'package:stocks/providers/stock_compare_providers.dart';
+import 'package:stocks/ui/pages/stock_compare_page.dart';
 
 class const PortfolioPage({final bool showSyncStatus = true})
     extends ConsumerWidget {
@@ -15,7 +15,7 @@ class const PortfolioPage({final bool showSyncStatus = true})
     );
     return EScaffoldShell(
       appBar: EAppHeader(
-        title: 'Stock Compare',
+        title: 'Stocks',
         subtitle: 'Saved comparisons',
         actions: [
           if (showSyncStatus) const ESyncPhaseIcon(),
@@ -30,10 +30,11 @@ class const PortfolioPage({final bool showSyncStatus = true})
         child: viewsAsync.when(
           loading: () =>
               const ELoadingState(message: 'Loading saved comparisons …'),
-          error: (error, _) => EEmptyState(
-            title: 'Could not load comparisons',
-            message: '$error',
-            icon: Icons.error_outline,
+          error: (error, stackTrace) => ELoadErrorView(
+            screenName: 'Saved comparisons',
+            error: error,
+            stackTrace: stackTrace,
+            onRetry: () => ref.invalidate(comparisonViewsStreamProvider),
           ),
           data: (views) => _portfolioBody(context, ref, views),
         ),

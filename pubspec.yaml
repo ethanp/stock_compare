@@ -1,4 +1,4 @@
-name: stock_compare
+name: stocks
 description: "Compare stocks"
 publish_to: 'none'
 

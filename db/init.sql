@@ -1,4 +1,4 @@
--- stock_compare schema for PowerSync (TEXT ids = client UUIDs)
+-- stocks schema for PowerSync (TEXT ids = client UUIDs)
 -- Product soft-delete is_deleted is kept; PowerSync owns upload/download.
 
 CREATE TABLE IF NOT EXISTS comparison_views (

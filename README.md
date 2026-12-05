@@ -1,4 +1,4 @@
-# Stock Compare
+# Stocks
 
 Personal **multi-ticker relative stock & crypto comparison** for **macOS and iPhone**. Compare any set of tickers by **percent change from the start of the visible window** (Google Finance rebase style), scrub across full price history, and sync saved comparison views across devices.
 
@@ -68,7 +68,7 @@ Sibling path packages:
 - `../ethan_ui`
 
 ```bash
-cd ~/code/my-code/Active/Flutter/stock_compare
+cd ~/code/my-code/Active/Flutter/stocks
 cp .env.example .env
 # Set POWERSYNC_JWT_SECRET (hosts: ../ethan_sync/home_server.env)
 flutter pub get
@@ -81,7 +81,7 @@ flutter run -d iphone
 
 | Key | Required | Purpose |
 |-----|----------|---------|
-| `POWERSYNC_JWT_SECRET` | Yes | Raw HS256 secret matching `STOCK_COMPARE_POWERSYNC_JWT_KEY` on the server |
+| `POWERSYNC_JWT_SECRET` | Yes | Raw HS256 secret matching `STOCKS_POWERSYNC_JWT_KEY` on the server |
 
 ### Database migrations
 

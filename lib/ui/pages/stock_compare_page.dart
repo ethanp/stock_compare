@@ -3,13 +3,13 @@ import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:stock_compare/model/comparison_view.dart';
-import 'package:stock_compare/model/ticker_match.dart';
-import 'package:stock_compare/model/ticker_price_history.dart';
-import 'package:stock_compare/model/ticker_price_loader.dart';
-import 'package:stock_compare/providers/stock_compare_providers.dart';
-import 'package:stock_compare/services/yahoo_ticker_search.dart';
-import 'package:stock_compare/ui/stock_price_chart.dart';
+import 'package:stocks/model/comparison_view.dart';
+import 'package:stocks/model/ticker_match.dart';
+import 'package:stocks/model/ticker_price_history.dart';
+import 'package:stocks/model/ticker_price_loader.dart';
+import 'package:stocks/providers/stock_compare_providers.dart';
+import 'package:stocks/services/yahoo_ticker_search.dart';
+import 'package:stocks/ui/stock_price_chart.dart';
 
 const _logger = ELogger('StockCompare');
 
@@ -59,7 +59,7 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
   Widget build(BuildContext context) {
     return EScaffoldShell(
       appBar: EAppHeader(
-        title: activeView?.name ?? 'Stock Compare',
+        title: activeView?.name ?? 'Stocks',
         subtitle: 'Percent change from the visible start',
         actions: _headerActions(),
       ),

@@ -1,6 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:powersync/powersync.dart';
-import 'package:stock_compare/model/ticker_price_history.dart';
+import 'package:stocks/model/ticker_price_history.dart';
 import 'package:yahoo_finance_data_reader/yahoo_finance_data_reader.dart';
 
 abstract interface class TickerCandleStore() {

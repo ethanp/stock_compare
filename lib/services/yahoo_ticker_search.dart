@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:stock_compare/model/ticker_match.dart';
+import 'package:stocks/model/ticker_match.dart';
 
 /// Finds tickers by company name or partial symbol ("intel" → INTC).
 class YahooTickerSearch({http.Client? httpClient}) {
