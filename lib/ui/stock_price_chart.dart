@@ -178,6 +178,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
       rangeStart: fullExtent.start,
       rangeEnd: fullExtent.end,
       lines: _scrubberLines(),
+      dateSpacing: EChartScrubberDateSpacing.magnifiedAroundVisibleRange,
       visible: visible,
       onVisibleRangeChanged: (range) => setState(() {
         _visible = range.clampedTo(
