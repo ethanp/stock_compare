@@ -51,7 +51,7 @@ class _StubTickerSearch() extends YahooTickerSearch {
 
 void main() {
   setUpAll(() async {
-    await ETheme.loadFontsForWidgetTests();
+    await ETheme.loadAssetsForWidgetTests();
   });
 
   testWidgets('compare page shows header, ticker field, and preset chips', (

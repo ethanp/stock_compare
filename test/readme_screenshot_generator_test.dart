@@ -26,7 +26,7 @@ void main() {
   late _HistoricalMarketFixture marketFixture;
 
   setUpAll(() async {
-    await ETheme.loadFontsForWidgetTests();
+    await ETheme.loadAssetsForWidgetTests();
     marketFixture = _HistoricalMarketFixture.loadFromDisk();
   });
 
