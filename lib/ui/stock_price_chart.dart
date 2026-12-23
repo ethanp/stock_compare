@@ -147,7 +147,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
               '${hovered.seriesId} · ${_hoverDateFormat.format(hovered.date)} · '
               '${hovered.value > 0 ? '+' : ''}${hovered.value.toStringAsFixed(1)}%'
               '$price',
-              style: EText.caption,
+              style: EText.caption.inChartFont,
             ),
           ),
         ),
