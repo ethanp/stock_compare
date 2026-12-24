@@ -1,0 +1,23 @@
+# What Line age in Workbench counts in this repo, by what the code is for.
+# Only the paths listed here count, and each file goes to the first match.
+user_code:
+  Tests:
+    - test
+  Compare tickers:
+    - lib/ui/stock_price_chart.dart
+    - lib/ui/pages/stock_compare_page.dart
+    - lib/model/compared_price_histories.dart
+    - lib/model/visible_range_preset.dart
+  Save comparisons:
+    - lib/ui/pages/portfolio_page.dart
+    - lib/model/comparison_view.dart
+    - lib/services/comparison_views_dao.dart
+  Find tickers and load prices:
+    - lib/model
+    - lib/services
+  Saved data and sync:
+    - lib/sync
+    - db
+    - scripts
+  App shell and shared UI:
+    - lib
