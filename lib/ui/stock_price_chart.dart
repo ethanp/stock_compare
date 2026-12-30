@@ -89,14 +89,7 @@ class _StockPriceChartState() extends State<StockPriceChart> {
     final String percentCaption =
         history.signedPercentChangeSince(visible.start) ?? '—';
     return EChartLegendEntry(
-      swatch: Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(2),
-        ),
-      ),
+      swatch: EChartLegendSwatch(color),
       label: history.ticker,
       value: lastPrice,
       caption: '$percentCaption · $lastDate',
@@ -131,27 +124,10 @@ class _StockPriceChartState() extends State<StockPriceChart> {
     final String price = candle == null
         ? ''
         : ' · ${formatCents((candle.adjClose * 100).round())}';
-    return Align(
-      alignment: Alignment.topCenter,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: EColors.backgroundLift.withValues(alpha: 0.92),
-            borderRadius: ELayout.borderRadiusSm,
-            border: Border.all(color: EColors.border),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            child: Text(
-              '${hovered.seriesId} · ${_hoverDateFormat.format(hovered.date)} · '
-              '${hovered.value > 0 ? '+' : ''}${hovered.value.toStringAsFixed(1)}%'
-              '$price',
-              style: EText.caption.inChartFont,
-            ),
-          ),
-        ),
-      ),
+    return EChartHoverCaption(
+      '${hovered.seriesId} · ${_hoverDateFormat.format(hovered.date)} · '
+      '${hovered.value > 0 ? '+' : ''}${hovered.value.toStringAsFixed(1)}%'
+      '$price',
     );
   }
 
