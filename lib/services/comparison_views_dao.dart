@@ -1,3 +1,4 @@
+import 'package:ethan_sync/ethan_sync.dart';
 import 'package:powersync/powersync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:stocks/model/comparison_view.dart';
@@ -48,32 +49,19 @@ class ComparisonViewsDao(final PowerSyncDatabase _powerSync) {
     return view;
   }
 
-  Future<void> upsert(ComparisonView view) async {
-    await _powerSync.execute(
-      'INSERT OR REPLACE INTO comparison_views '
-      '(id, name, tickers, range_preset, start_date, sort_order, '
-      'created_at, updated_at, is_deleted) '
-      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)',
-      [
-        view.id,
-        view.name.trim(),
-        view.tickersField,
-        view.rangePreset.name,
-        view.startDateIso,
-        view.sortOrder,
-        view.createdAt.toUtc().toIso8601String(),
-        view.updatedAt.toUtc().toIso8601String(),
-      ],
-    );
-  }
+  Future<void> upsert(ComparisonView view) =>
+      _powerSync.upsert('comparison_views', {
+        'id': view.id,
+        'name': view.name.trim(),
+        'tickers': view.tickersField,
+        'range_preset': view.rangePreset.name,
+        'start_date': view.startDateIso,
+        'sort_order': view.sortOrder,
+        'created_at': view.createdAt.toUtc().toIso8601String(),
+        'updated_at': view.updatedAt.toUtc().toIso8601String(),
+        'is_deleted': 0,
+      });
 
-  Future<void> softDelete(String viewId) async {
-    final String nowIso = DateTime.now().toUtc().toIso8601String();
-    await _powerSync.execute(
-      'UPDATE comparison_views '
-      'SET is_deleted = 1, updated_at = ? '
-      'WHERE id = ?',
-      [nowIso, viewId],
-    );
-  }
+  Future<void> softDelete(String viewId) =>
+      _powerSync.softDelete('comparison_views', viewId);
 }
