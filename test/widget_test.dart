@@ -136,5 +136,5 @@ void main() {
     expect(find.text('Saved comparisons'), findsOneWidget);
     expect(find.text('Cloud Hyperscalers'), findsOneWidget);
     expect(find.text('GOOG, AMZN · 5Y'), findsOneWidget);
-  });
+  }, tags: 'smoke');
 }
