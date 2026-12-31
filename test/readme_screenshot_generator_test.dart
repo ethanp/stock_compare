@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:ethan_ui/testing.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'dart:io';
@@ -30,7 +31,7 @@ void main() {
     marketFixture = _HistoricalMarketFixture.loadFromDisk();
   });
 
-  testWidgets('writes GOOG vs AAPL 1Y chart for README', (tester) async {
+  testWidgetsAtScreenshotMoment('writes GOOG vs AAPL 1Y chart for README', (tester) async {
     await marketFixture.writeScreenshot(
       tester,
       home: const StockComparePage(),
@@ -42,7 +43,7 @@ void main() {
     );
   });
 
-  testWidgets('writes multi-ticker 5Y comparison chart for README', (
+  testWidgetsAtScreenshotMoment('writes multi-ticker 5Y comparison chart for README', (
     tester,
   ) async {
     await marketFixture.writeScreenshot(
@@ -52,7 +53,7 @@ void main() {
     );
   });
 
-  testWidgets('writes saved comparisons portfolio for README', (tester) async {
+  testWidgetsAtScreenshotMoment('writes saved comparisons portfolio for README', (tester) async {
     await marketFixture.writeScreenshot(
       tester,
       home: const PortfolioPage(),

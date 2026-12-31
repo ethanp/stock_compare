@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:powersync/powersync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
@@ -34,7 +35,7 @@ class ComparisonViewsDao(final PowerSyncDatabase _powerSync) {
     DateTime? startDate,
     int sortOrder = 0,
   }) async {
-    final DateTime now = DateTime.now().toUtc();
+    final DateTime now = clock.now().toUtc();
     final view = ComparisonView(
       id: _uuid.v4(),
       name: name.trim(),

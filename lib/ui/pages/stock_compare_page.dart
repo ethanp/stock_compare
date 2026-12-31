@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -315,9 +316,9 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
   Future<void> _pickStartDate() async {
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: startDate ?? DateTime.now(),
+      initialDate: startDate ?? clock.now(),
       firstDate: DateTime(1980),
-      lastDate: DateTime.now(),
+      lastDate: clock.now(),
     );
     if (picked == null || picked == startDate) return;
     setState(() => startDate = picked);
@@ -331,7 +332,7 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
     final dao = await ref.read(comparisonViewsDaoProvider.future);
     final updated = current.copyWith(
       rangePreset: preset,
-      updatedAt: DateTime.now().toUtc(),
+      updatedAt: clock.now().toUtc(),
     );
     await dao.upsert(updated);
     if (mounted) setState(() => activeView = updated);
@@ -406,7 +407,7 @@ class _StockComparePageState() extends ConsumerState<StockComparePage> {
       rangePreset: rangePreset,
       startDate: startDate,
       clearStartDate: startDate == null,
-      updatedAt: DateTime.now().toUtc(),
+      updatedAt: clock.now().toUtc(),
     );
     await dao.upsert(updated);
     if (!mounted) return;

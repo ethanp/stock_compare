@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:powersync/powersync.dart';
 import 'package:stocks/model/ticker_price_history.dart';
@@ -98,7 +99,7 @@ class SqliteTickerCandleCache(final PowerSyncDatabase _powerSync)
   @override
   bool isFreshToday(DateTime? fetchedAt, {DateTime? now}) {
     if (fetchedAt == null) return false;
-    final DateTime reference = (now ?? DateTime.now()).toLocal().startOfDay;
+    final DateTime reference = (now ?? clock.now()).toLocal().startOfDay;
     return fetchedAt.toLocal().startOfDay == reference;
   }
 
