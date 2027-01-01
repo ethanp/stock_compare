@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stocks/model/comparison_view.dart';
@@ -46,7 +47,7 @@ class _FakeCandleStore() implements TickerCandleStore {
   @override
   bool isFreshToday(DateTime? fetchedAt, {DateTime? now}) {
     if (fetchedAt == null) return false;
-    final DateTime reference = (now ?? DateTime.now()).toLocal().startOfDay;
+    final DateTime reference = (now ?? clock.now()).toLocal().startOfDay;
     return fetchedAt.toLocal().startOfDay == reference;
   }
 }
